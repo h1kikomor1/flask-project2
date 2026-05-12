@@ -1,0 +1,24 @@
+<h1>{{ post.title }}</h1>
+<p>{{ post.content }}</p>
+
+<hr>
+<h3>Комментарии:</h3>
+{% for comment in post.comments %}
+    <div style="border-bottom: 1px solid #ccc; margin-bottom: 10px;">
+        <p>{{ comment.body }}</p>
+        <small>{{ comment.timestamp.strftime('%d.%m.%Y %H:%M') }}</small>
+    </div>
+{% endfor %}
+
+<hr>
+<h4>Оставить комментарий</h4>
+<form method="POST" action="">
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.body(cols=40, rows=4) }}<br>
+        {% for error in form.body.errors %}
+            <span style="color: red;">[{{ error }}]</span>
+        {% endfor %}
+    </p>
+    <p>{{ form.submit() }}</p>
+</form>
